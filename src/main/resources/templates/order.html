@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Chi tiết đơn hàng')}"></head>
+<body>
+<header th:replace="~{fragments :: nav}"></header>
+<main class="wrap page">
+  <a class="back" th:href="@{/orders}">← Đơn hàng của tôi</a>
+  <h1>Chi tiết đơn hàng</h1>
+  <p class="subline" th:text="|Mã đơn ${order.id}|"></p>
+  <div th:replace="~{fragments :: messages}"></div>
+  <div class="checkout-grid">
+    <section class="panel table-panel" aria-label="Các dòng đơn">
+      <table><thead><tr><th>Sách</th><th>Số lượng</th><th>Thành tiền</th></tr></thead>
+      <tbody><tr th:each="item : ${order.lines}">
+        <td th:text="${item.title}"></td><td th:text="${item.quantity}"></td>
+        <td class="nowrap" th:text="|${item.price.number.intValue()} €|"></td>
+      </tr></tbody></table>
+    </section>
+    <section class="panel summary">
+      <h2>Thông tin đơn</h2>
+      <p><span class="stock" th:text="${order.status}"></span></p>
+      <p th:text="${#temporals.format(order.date, 'dd/MM/yyyy HH:mm')}"></p>
+      <div class="total"><span>Tổng cộng</span><strong th:text="|${order.total.number.intValue()} €|"></strong></div>
+      <a th:href="@{/#danh-muc}" class="button full">Tiếp tục chọn sách <span aria-hidden="true">→</span></a>
+    </section>
+  </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

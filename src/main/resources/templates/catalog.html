@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Danh mục')}"></head>
+<body>
+<header th:replace="~{fragments :: nav}"></header>
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>Tìm cuốn sách<br>tiếp theo của bạn.</h1>
+      <p>Khám phá sách văn học, công nghệ và kỹ năng.</p>
+      <a class="button light" href="#danh-muc">Khám phá danh mục <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="hero-disk"></div><div class="hero-books">
+        <i></i><i></i><i></i><i></i><i></i>
+      </div>
+    </div>
+  </section>
+  <section id="danh-muc" class="section">
+    <div class="section-head">
+      <div><h2>Danh mục sách</h2><p th:text="|${books.size()} đầu sách|"></p></div>
+      <form class="search" th:action="@{/#danh-muc}" method="get">
+        <input type="hidden" name="category" th:value="${category}">
+        <input type="search" name="q" aria-label="Tìm sách" placeholder="Tên sách, tác giả hoặc ISBN" th:value="${query}">
+        <button class="button" type="submit">Tìm kiếm</button>
+      </form>
+    </div>
+    <div class="filters" aria-label="Thể loại">
+      <a th:href="@{/#danh-muc(q=${query})}" th:classappend="${category.isEmpty()} ? 'selected'">Tất cả</a>
+      <a th:each="option : ${categories}" th:href="@{/#danh-muc(category=${option},q=${query})}"
+         th:classappend="${option == category} ? 'selected'" th:text="${option}"></a>
+    </div>
+    <p class="empty" th:if="${books.isEmpty()}">Không tìm thấy sách phù hợp.</p>
+    <div class="book-grid">
+      <article class="book-card" th:each="row : ${books}" th:with="book=${row.book}">
+        <a class="art" th:href="@{/books/{id}(id=${book.id})}" th:aria-label="|Xem ${book.name}|">
+          <div th:replace="~{fragments :: cover(${book})}"></div>
+        </a>
+        <div class="book-copy">
+          <span class="eyebrow" th:text="${book.categories.iterator().next()}"></span>
+          <h3><a th:href="@{/books/{id}(id=${book.id})}" th:text="${book.name}"></a></h3>
+          <p th:text="${book.author}"></p>
+          <div class="book-bottom">
+            <strong class="price" th:text="|${book.price.number.intValue()} €|"></strong>
+            <span class="stock" th:classappend="${row.stock == 0} ? 'out'"
+                  th:text="${row.stock > 0} ? |Còn ${row.stock} cuốn| : 'Hết sách'"></span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

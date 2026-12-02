@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${title + ' · BookStore'}">BookStore</title>
+  <link rel="stylesheet" th:href="@{/assets/store.css}">
+</head>
+<body>
+<header class="top" th:fragment="nav">
+  <div class="wrap top-inner">
+    <a class="brand" th:href="@{/}"><span class="brand-mark" aria-hidden="true">▤</span> BookStore</a>
+    <nav aria-label="Điều hướng chính">
+      <a th:href="@{/}">Danh mục</a>
+      <a th:href="@{/orders}">Đơn hàng</a>
+      <a class="cart-link" th:href="@{/cart}">Giỏ sách <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<div th:fragment="messages">
+  <p class="notice" role="status" th:if="${message}" th:text="${message}"></p>
+  <p class="notice error" role="alert" th:if="${errorMessage}" th:text="${errorMessage}"></p>
+</div>
+<div th:fragment="cover(book)" class="cover" th:classappend="${book.cover}" aria-hidden="true">
+  <span class="cover-author" th:text="${book.author}"></span>
+  <strong th:text="${book.name}"></strong>
+  <span class="cover-rule"></span>
+</div>
+<footer class="wrap footer" th:fragment="footer"><a th:href="@{/}">BookStore</a><span>Nhà sách trực tuyến</span></footer>
+</body>
+</html>

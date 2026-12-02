@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Giỏ sách')}"></head>
+<body>
+<header th:replace="~{fragments :: nav}"></header>
+<main class="wrap page">
+  <a class="back" th:href="@{/#danh-muc}">← Tiếp tục chọn sách</a>
+  <h1>Giỏ sách</h1>
+  <p class="subline" th:text="|${count} cuốn trong giỏ|"></p>
+  <div th:replace="~{fragments :: messages}"></div>
+  <div class="empty" th:if="${items.isEmpty()}">
+    <h2>Giỏ sách đang trống</h2>
+    <a class="button" th:href="@{/#danh-muc}">Xem danh mục</a>
+  </div>
+  <div class="checkout-grid" th:unless="${items.isEmpty()}">
+    <section class="panel table-panel" aria-label="Sách trong giỏ">
+      <table>
+        <thead><tr><th>Sách</th><th>Số lượng</th><th>Thành tiền</th><th><span class="sr-only">Thao tác</span></th></tr></thead>
+        <tbody><tr th:each="item : ${items}">
+          <td th:text="${item.productName}"></td><td th:text="${item.quantity.amount.intValue()}"></td>
+          <td class="nowrap" th:text="|${item.price.number.intValue()} €|"></td>
+          <td><form th:action="@{/cart/remove}" method="post">
+            <input type="hidden" name="line" th:value="${item.id}">
+            <button type="submit" class="link-button" th:aria-label="|Bỏ ${item.productName}|">Bỏ</button>
+          </form></td>
+        </tr></tbody>
+      </table>
+    </section>
+    <section class="panel summary">
+      <h2>Tóm tắt đơn</h2>
+      <p>Thanh toán tiền mặt mô phỏng</p>
+      <div class="total"><span>Tổng cộng</span><strong th:text="|${total.number.intValue()} €|"></strong></div>
+      <form th:if="${signedIn}" th:action="@{/checkout}" method="post">
+        <button class="button full" type="submit">Xác nhận mua sách <span aria-hidden="true">→</span></button>
+      </form>
+      <a th:unless="${signedIn}" class="button full" th:href="@{/checkout}">Đăng nhập để mua <span aria-hidden="true">→</span></a>
+    </section>
+  </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Đơn hàng')}"></head>
+<body>
+<header th:replace="~{fragments :: nav}"></header>
+<main class="wrap page">
+  <div class="section-head"><h1>Đơn hàng của tôi</h1><form th:action="@{/logout}" method="post">
+    <button class="button secondary" type="submit">Đăng xuất</button>
+  </form></div>
+  <div class="empty" th:if="${orders.isEmpty()}"><p>Bạn chưa có đơn hàng nào.</p>
+    <a class="button" th:href="@{/#danh-muc}">Xem danh mục</a></div>
+  <section class="panel table-panel" th:unless="${orders.isEmpty()}" aria-label="Lịch sử mua sách">
+    <table><thead><tr><th>Mã đơn</th><th>Ngày mua</th><th>Trạng thái</th><th>Tổng cộng</th></tr></thead>
+      <tbody><tr th:each="order : ${orders}">
+        <td><a class="receipt-link" th:href="@{/orders/{id}(id=${order.id})}" th:text="${order.id}"></a></td>
+        <td th:text="${#temporals.format(order.date, 'dd/MM/yyyy HH:mm')}"></td>
+        <td><span class="stock" th:text="${order.status}"></span></td>
+        <td class="nowrap" th:text="|${order.total.number.intValue()} €|"></td>
+      </tr></tbody>
+    </table>
+  </section>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

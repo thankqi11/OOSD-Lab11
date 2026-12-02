@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head(${row.book.name})}"></head>
+<body>
+<header th:replace="~{fragments :: nav}"></header>
+<main class="wrap page" th:with="book=${row.book}">
+  <a class="back" th:href="@{/#danh-muc}">← Danh mục sách</a>
+  <div class="detail">
+    <div class="art detail-art"><div th:replace="~{fragments :: cover(${book})}"></div></div>
+    <section class="detail-copy">
+      <span class="eyebrow" th:text="${book.categories.iterator().next()}"></span>
+      <h1 th:text="${book.name}"></h1>
+      <p class="author" th:text="${book.author}"></p>
+      <p th:text="${book.description}"></p>
+      <p class="isbn" th:text="|ISBN ${book.isbn}|"></p>
+      <div class="price-row">
+        <strong class="price" th:text="|${book.price.number.intValue()} €|"></strong>
+        <span class="stock" th:classappend="${row.stock == 0} ? 'out'"
+              th:text="${row.stock > 0} ? |Còn ${row.stock} cuốn| : 'Hết sách'"></span>
+      </div>
+      <form class="actions" th:if="${row.stock > 0}" th:action="@{/cart/add}" method="post">
+        <input type="hidden" name="id" th:value="${book.id}">
+        <label class="qty">Số lượng <input type="number" name="quantity" min="1" th:max="${row.stock}" value="1" required></label>
+        <button class="button" type="submit">Thêm vào giỏ <span aria-hidden="true">+</span></button>
+      </form>
+    </section>
+  </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>
